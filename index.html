@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para Navil — Una carta</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body {
+    font-family: Georgia, 'Palatino Linotype', Palatino, 'Times New Roman', serif;
+    background: linear-gradient(160deg, #fdf9ef 0%, #f8eed9 55%, #f3e4c8 100%);
+    color:#111;
+    min-height:100vh;
+    overflow-x:hidden;
+    position:relative;
+  }
+
+  /* ===== Fondo: pétalos y corazones dorados flotando ===== */
+  #cielo { position:fixed; inset:0; pointer-events:none; z-index:0; overflow:hidden; }
+  .flota {
+    position:absolute; bottom:-6vh; color:rgba(176,124,32,.35);
+    animation: subir linear infinite; user-select:none; line-height:1;
+  }
+  .flota.petalo { color:rgba(197,141,44,.28); }
+  @keyframes subir {
+    0%   { transform: translateY(0) translateX(0) rotate(0deg); opacity:0; }
+    8%   { opacity:.85; }
+    50%  { transform: translateY(-55vh) translateX(3.5vw) rotate(160deg); }
+    92%  { opacity:.7; }
+    100% { transform: translateY(-112vh) translateX(-2vw) rotate(330deg); opacity:0; }
+  }
+
+  /* ===== La hoja de la carta ===== */
+  .hoja {
+    position:relative; z-index:1;
+    max-width:740px; margin:26px auto 60px;
+    background:#fffdf6;
+    border:1px solid #e8d9b8;
+    border-radius:6px;
+    box-shadow: 0 18px 50px rgba(122,84,20,.18), 0 3px 10px rgba(122,84,20,.12);
+    padding:52px 30px 58px;
+  }
+  @media (min-width:700px){ .hoja{ padding:70px 64px 72px; margin-top:44px; } }
+
+  .sobre-sello {
+    text-align:center; font-size:13px; letter-spacing:.34em;
+    color:#8a5a00; text-transform:uppercase; margin-bottom:10px;
+  }
+  .linea { width:120px; height:2px; margin:0 auto 34px;
+    background:linear-gradient(90deg, transparent, #b07c20, transparent); }
+
+  /* ===== El nombre que se escribe solo ===== */
+  .nombre {
+    text-align:center;
+    font-family:'Snell Roundhand','Segoe Script','Brush Script MT',cursive;
+    font-size:64px; line-height:1.15; min-height:84px;
+  }
+  @media (min-width:700px){ .nombre{ font-size:84px; min-height:108px; } }
+  .nombre .letra {
+    opacity:0; display:inline-block; transform:translateY(10px) rotate(-3deg);
+    background:linear-gradient(165deg,#c39a2e 15%,#8a5a00 60%,#a8791a 95%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+    filter: drop-shadow(0 1px 1px rgba(122,84,20,.35));
+  }
+  .nombre .letra.on { animation: escribe .45s ease forwards; }
+  @keyframes escribe { to { opacity:1; transform:translateY(0) rotate(0); } }
+  @keyframes brilloNombre { 0%,100%{ background-position:0% 0; } 50%{ background-position:100% 0; } }
+  .dos-puntos { text-align:center; font-size:30px; color:#8a5a00; margin-top:-8px; }
+
+  .pista {
+    text-align:center; font-style:italic; font-size:16.5px; color:#5c430a;
+    margin:20px auto 8px; max-width:480px; line-height:1.5;
+  }
+
+  /* ===== Cuerpo: letra NEGRA, grande y nítida ===== */
+  .carta p {
+    font-size:21.5px; line-height:1.78; color:#111; margin:0 0 26px;
+    text-align:left;
+  }
+  @media (min-width:700px){ .carta p{ font-size:22.5px; } }
+  .carta p:first-of-type::first-letter {
+    font-size:52px; line-height:1; color:#8a5a00; font-weight:bold; padding-right:2px;
+  }
+
+  .reveal { opacity:0; transform:translateY(26px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.in { opacity:1; transform:translateY(0); }
+
+  /* ===== Palabras doradas: enlaces a las fotos ===== */
+  a.gold {
+    color:#7c4d00; font-weight:bold; text-decoration:none; cursor:pointer;
+    background-image:linear-gradient(100deg, rgba(217,168,63,0) 20%, rgba(243,210,122,.55) 50%, rgba(217,168,63,0) 80%);
+    background-size:220% 100%;
+    border-bottom:2px solid rgba(176,124,32,.55);
+    padding:0 2px; border-radius:3px;
+    animation: shimmer 3.6s linear infinite, latido 3.6s ease-in-out infinite;
+    transition: background-color .25s;
+  }
+  a.gold:hover, a.gold:active { background-color:rgba(243,210,122,.35); }
+  @keyframes shimmer { 0%{ background-position:120% 0; } 100%{ background-position:-120% 0; } }
+  @keyframes latido { 0%,100%{ text-shadow:0 0 0 rgba(217,168,63,0); } 50%{ text-shadow:0 0 9px rgba(217,168,63,.55); } }
+
+  .firma { margin-top:38px; }
+  .firma .despedida { font-size:21.5px; color:#111; margin-bottom:6px; }
+  .firma .nombre-firma {
+    font-family:'Snell Roundhand','Segoe Script','Brush Script MT',cursive;
+    font-size:44px;
+  }
+
+  /* ===== Audio ===== */
+  .audio-box {
+    margin:46px auto 6px; text-align:center;
+    border-top:1px solid #e8d9b8; padding-top:32px;
+  }
+  .audio-box .titulo-audio { font-style:italic; font-size:19px; color:#3d2c05; margin-bottom:14px; }
+  .audio-box audio { width:100%; max-width:440px; }
+
+  /* ===== Sello de lacre que se estampa ===== */
+  .sello-wrap { text-align:center; margin:54px auto 4px; min-height:190px; }
+  .sello {
+    display:inline-flex; flex-direction:column; align-items:center; justify-content:center;
+    width:172px; height:172px; border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #a83240, #7a1f2b 55%, #571220 100%);
+    box-shadow: 0 10px 26px rgba(87,18,32,.4), inset 0 3px 9px rgba(255,255,255,.25), inset 0 -6px 14px rgba(0,0,0,.35);
+    border:3px solid #d9a83f;
+    outline:2px solid rgba(217,168,63,.5); outline-offset:-11px;
+    color:#f7e3ac; opacity:0; transform:scale(2.4) rotate(-16deg);
+  }
+  .sello.in { animation: estampa .55s cubic-bezier(.2,1.6,.4,1) forwards; }
+  @keyframes estampa {
+    0% { opacity:0; transform:scale(2.4) rotate(-16deg); }
+    70% { opacity:1; transform:scale(.94) rotate(2deg); }
+    100% { opacity:1; transform:scale(1) rotate(0); }
+  }
+  .sello .on { font-size:37px; letter-spacing:.06em; font-weight:bold; line-height:1; }
+  .sello .corazon { color:#f3d27a; font-size:30px; }
+  .sello .leyenda { margin-top:7px; font-size:10.5px; letter-spacing:.22em; text-align:center; line-height:1.7; padding:0 18px; }
+
+  /* ===== Visor de fotos ===== */
+  #visor {
+    position:fixed; inset:0; z-index:50; display:none;
+    background:rgba(24,15,2,.92);
+    align-items:center; justify-content:center; flex-direction:column;
+    padding:20px;
+  }
+  #visor.abierto { display:flex; }
+  #visor img {
+    max-width:92vw; max-height:76vh; border-radius:10px;
+    border:3px solid #d9a83f; box-shadow:0 24px 70px rgba(0,0,0,.6);
+    object-fit:contain; background:#000;
+  }
+  #visor.abierto img { animation: zoomFoto .65s cubic-bezier(.2,1.3,.35,1) both; }
+  @keyframes zoomFoto { from { transform:scale(.72); opacity:0; } to { transform:scale(1); opacity:1; } }
+  #visor .pie-foto {
+    margin-top:18px; color:#f7e3ac; font-style:italic; font-size:19px;
+    text-align:center; max-width:520px; line-height:1.45;
+  }
+  #visor .cerrar {
+    position:absolute; top:16px; right:20px; width:46px; height:46px;
+    border-radius:50%; border:2px solid #d9a83f; background:rgba(0,0,0,.35);
+    color:#f7e3ac; font-size:24px; cursor:pointer; line-height:1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .flota, a.gold, .nombre { animation:none !important; }
+    .reveal { opacity:1; transform:none; transition:none; }
+    .sello { opacity:1; transform:none; }
+    .nombre .letra { opacity:1; }
+  }
+</style>
+</head>
+<body>
+
+<div id="cielo" aria-hidden="true"></div>
+
+<main class="hoja">
+  <div class="sobre-sello">Una carta para ti</div>
+  <div class="linea"></div>
+
+  <div class="nombre" id="nombre" aria-label="Navil"></div>
+  <div class="dos-puntos">:</div>
+
+  <p class="pista">Las palabras en dorado guardan fotos nuestras. Tócalas, una a una, mientras lees.</p>
+
+  <div class="carta">
+    <p class="reveal">Hay verdades que el corazón tarda en aceptar, y esta es la mía: hoy estoy consciente de que <a class="gold" data-foto="pareja-3.jpg" data-pie="«nunca vamos a terminar juntos»">nunca vamos a terminar juntos</a>. Lo escribo sin rencor y sin reproche, porque lo que viví contigo merece gratitud, no amargura.</p>
+
+    <p class="reveal">Por más que traté —y traté con todo lo que soy— sé que no voy a poder ser el hombre que tú quieres que yo sea. No porque no te ame, sino porque el amor no siempre alcanza para convertirnos en lo que el otro necesita. Y prefiero soltarte con honestidad que retenerte con promesas que no puedo cumplir.</p>
+
+    <p class="reveal">Pero escúchame bien: siempre estaré agradecido de haberte encontrado. Tú me enseñaste a <a class="gold" data-foto="pareja-1.jpg" data-pie="«amar sin barreras»">amar sin barreras</a>, sin miedo, sin condiciones. Contigo aprendí que el amor verdadero no se mide en lo que dura, sino en lo que transforma. Y <a class="gold" data-foto="ella-1.jpg" data-pie="«tú me transformaste»">tú me transformaste</a>.</p>
+
+    <p class="reveal">Admiro a <a class="gold" data-foto="ella-2.jpg" data-pie="«la madre que eres»">la madre que eres</a>. Admiro <a class="gold" data-foto="ella-3.jpg" data-pie="«tu lucha»">tu lucha</a>, tu manera de levantarte cada día y dar la cara por los tuyos, aun cuando la vida te ha puesto pruebas que pocos aguantarían. Esa fuerza tuya es una de las cosas más hermosas que he conocido, y la llevo conmigo para siempre.</p>
+
+    <p class="reveal">Mi mayor ilusión era <a class="gold" data-foto="pareja-2.jpg" data-pie="«haber hecho una vida contigo»">haber hecho una vida contigo</a>. Soñé esa vida completa: las Navidades, los años, la vejez. Que no se dé no borra lo soñado, ni lo hace menos verdadero. Fue <a class="gold" data-foto="pareja-5.jpg" data-pie="«mi sueño más bonito»">mi sueño más bonito</a>, y nació de ti.</p>
+
+    <p class="reveal">Esta experiencia ha sido muy dura, muy fuerte. No te voy a mentir: duele. Pero también sé que de lo duro se aprende, que lo vivido se valora, y que lo amado… <a class="gold" data-foto="pareja-6.jpg" data-pie="«lo amado no se pierde nunca»">lo amado no se pierde nunca</a>; cambia de lugar, pero no se pierde.</p>
+
+    <p class="reveal">Sé que <a class="gold" data-foto="ella-1.jpg" data-pie="«vas a alcanzar todo lo que quieres»">vas a alcanzar todo lo que quieres</a>. Lo sé porque conozco tu corazón y tu empuje, y porque una mujer como tú no se queda a mitad de camino. Algún día, en algún momento, todo lo que sueñas va a llevar tu nombre. Y yo, desde donde esté, me voy a alegrar por ti como si fuera mío.</p>
+
+    <p class="reveal">No siempre las cosas terminan como uno quiere. Pero terminan enseñando. Y yo aprendí: aprendí a amar, aprendí a valorar, aprendí a soltar sin dejar de querer. Porque sí: <a class="gold" data-foto="pareja-7.jpg" data-pie="«siempre te voy a querer»">siempre te voy a querer</a>. Eso no lo cambia ni el tiempo, ni la distancia, ni el final de esta historia.</p>
+
+    <p class="reveal">Gracias, <a class="gold" data-foto="ella-3.jpg" data-pie="«Navil»">Navil</a>. Gracias por enseñarme a amar sin barreras. Gracias por tu lucha, por tu luz, por haber sido <a class="gold" data-foto="pareja-6.jpg" data-pie="«mi familia»">mi familia</a> cuando más lo necesité. Esto no es un adiós con la puerta cerrada: es un <a class="gold" data-foto="pareja-1.jpg" data-pie="«gracias con el corazón abierto»">gracias con el corazón abierto</a>.</p>
+
+    <div class="firma reveal">
+      <div class="despedida">Siempre tuyo en gratitud,</div>
+      <div class="nombre-firma"><a class="gold" data-foto="poster.jpg" data-pie="«Tu Omar»">Tu Omar</a></div>
+    </div>
+  </div>
+
+  <div class="audio-box reveal">
+    <div class="titulo-audio">Y pa' que la escuches leída…</div>
+    <audio controls preload="metadata" src="narracion.mp3"></audio>
+  </div>
+
+  <div class="sello-wrap">
+    <div class="sello" id="sello">
+      <div class="on">O <span class="corazon">♥</span> N</div>
+      <div class="leyenda">CON GRATITUD<br>· SIEMPRE ·</div>
+    </div>
+  </div>
+</main>
+
+<div id="visor" role="dialog" aria-modal="true">
+  <button class="cerrar" id="cerrar" aria-label="Cerrar">✕</button>
+  <img id="visor-img" src="" alt="Foto de nosotros">
+  <div class="pie-foto" id="visor-pie"></div>
+</div>
+
+<script>
+  /* Fondo flotante: corazones y pétalos dorados */
+  (function(){
+    var cielo = document.getElementById('cielo');
+    var simbolos = ['♥','❀','✿','♥','❁','♥'];
+    for (var i=0;i<26;i++){
+      var s = document.createElement('span');
+      var esPetalo = i % 2 === 0;
+      s.className = 'flota' + (esPetalo ? ' petalo' : '');
+      s.textContent = simbolos[i % simbolos.length];
+      s.style.left = (Math.random()*96) + 'vw';
+      s.style.fontSize = (13 + Math.random()*22) + 'px';
+      s.style.animationDuration = (16 + Math.random()*20) + 's';
+      s.style.animationDelay = (-Math.random()*30) + 's';
+      cielo.appendChild(s);
+    }
+  })();
+
+  /* El nombre se escribe solo, letra a letra */
+  (function(){
+    var nombre = document.getElementById('nombre');
+    var texto = 'Navil';
+    texto.split('').forEach(function(ch){
+      var sp = document.createElement('span');
+      sp.className = 'letra'; sp.textContent = ch;
+      nombre.appendChild(sp);
+    });
+    var letras = nombre.querySelectorAll('.letra');
+    letras.forEach(function(l, idx){
+      setTimeout(function(){ l.classList.add('on'); }, 500 + idx*260);
+    });
+  })();
+
+  /* Párrafos que aparecen al bajar + sello que se estampa */
+  (function(){
+    if (!('IntersectionObserver' in window)) {
+      document.querySelectorAll('.reveal, #sello').forEach(function(el){ el.classList.add('in'); });
+      return;
+    }
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+    var sello = document.getElementById('sello');
+    var ioS = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) { sello.classList.add('in'); ioS.unobserve(sello); }
+      });
+    }, { threshold: 0.4 });
+    ioS.observe(sello);
+  })();
+
+  /* Visor de fotos con zoom */
+  (function(){
+    var visor = document.getElementById('visor');
+    var img = document.getElementById('visor-img');
+    var pie = document.getElementById('visor-pie');
+    document.querySelectorAll('a.gold').forEach(function(a){
+      a.addEventListener('click', function(ev){
+        ev.preventDefault();
+        img.src = a.getAttribute('data-foto');
+        pie.textContent = a.getAttribute('data-pie') || '';
+        visor.classList.add('abierto');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+    function cerrar(){
+      visor.classList.remove('abierto');
+      document.body.style.overflow = '';
+      img.src = '';
+    }
+    document.getElementById('cerrar').addEventListener('click', cerrar);
+    visor.addEventListener('click', function(ev){ if (ev.target === visor) cerrar(); });
+    document.addEventListener('keydown', function(ev){ if (ev.key === 'Escape') cerrar(); });
+  })();
+</script>
+</body>
+</html>
